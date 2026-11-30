@@ -1,0 +1,14 @@
+name: bash-ci
+on:
+  push:
+  branches: [main]
+  paths: 
+    - '**.sh'
+jobs:
+  shell-check:
+    runs-on: ununtu latest
+
+    steps:
+      uses: actions/checkout@v4
+      name: Shellcheck
+      run: Shellcheck *.sh
